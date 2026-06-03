@@ -110,22 +110,67 @@ cd frontend
 npm run dev
 ```
 
-### Camera Scanning From Another Device
+### Run On Phone
 
-Barcode scanning works on `localhost` without HTTPS. If you open the app from another device on your network, browser camera access usually requires HTTPS.
+Make sure the phone and computer are connected to the same Wi-Fi or hotspot.
 
-Run the frontend with HTTPS enabled:
+Keep the backend running on the computer:
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Open a second PowerShell terminal and find the computer's Wi-Fi IP address:
+
+```powershell
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -like "*Wi-Fi*" }
+```
+
+Look for the `IPAddress` value. In this computer's current network, the example IP is:
+
+```text
+172.20.10.2
+```
+
+Start the frontend so other devices on the network can open it:
+
+```powershell
+cd frontend
+npm run dev -- --host 0.0.0.0
+```
+
+Open this URL on the phone, replacing `YOUR_WIFI_IP` with your computer's Wi-Fi IP:
+
+```text
+http://YOUR_WIFI_IP:5173
+```
+
+Example:
+
+```text
+http://172.20.10.2:5173
+```
+
+For camera barcode scanning on the phone, use HTTPS because mobile browsers usually block camera access on normal HTTP network URLs:
 
 ```powershell
 cd frontend
 $env:VITE_HTTPS=1
-npm run dev
+npm run dev -- --host 0.0.0.0 --port 5174
 ```
 
-Then open the HTTPS network URL shown by Vite, for example:
+Then open:
 
 ```text
-https://192.168.x.x:5173
+https://YOUR_WIFI_IP:5174
 ```
 
-The browser may show a certificate warning because the dev certificate is self-signed.
+Example:
+
+```text
+https://172.20.10.2:5174
+```
+
+The phone browser may show a certificate warning because the development HTTPS certificate is self-signed. Accept the warning only on your own local network.
