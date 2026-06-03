@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+frontend/dist/
+
+# Python
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Database (auto-created with seed data on first run)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
